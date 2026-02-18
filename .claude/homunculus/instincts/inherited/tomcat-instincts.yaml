@@ -1,0 +1,506 @@
+# Instincts generated from https://github.com/kackey0-1/tomcat
+# Generated: 2026-02-18T13:35:12.838Z
+# Version: 2.0
+
+---
+id: tomcat-commit-length
+trigger: "when writing a commit message"
+confidence: 0.6
+domain: git
+source: repo-analysis
+source_repo: https://github.com/kackey0-1/tomcat
+---
+
+# Tomcat Commit Length
+
+## Action
+
+Keep commit messages concise (under 50 characters)
+
+## Evidence
+
+- Average commit message length: 43 chars
+- Based on 200 commits
+
+---
+id: tomcat-naming-files
+trigger: "when creating a new file"
+confidence: 0.8
+domain: code-style
+source: repo-analysis
+source_repo: https://github.com/kackey0-1/tomcat
+---
+
+# Tomcat Naming Files
+
+## Action
+
+Use PascalCase naming convention
+
+## Evidence
+
+- Analyzed file naming patterns in repository
+- Dominant pattern: PascalCase
+
+---
+id: tomcat-export-style
+trigger: "when exporting from a module"
+confidence: 0.7
+domain: code-style
+source: repo-analysis
+source_repo: https://github.com/kackey0-1/tomcat
+---
+
+# Tomcat Export Style
+
+## Action
+
+Prefer mixed exports
+
+## Evidence
+
+- Export pattern analysis
+- Dominant style: mixed
+
+---
+id: tomcat-test-separate
+trigger: "when writing tests"
+confidence: 0.8
+domain: testing
+source: repo-analysis
+source_repo: https://github.com/kackey0-1/tomcat
+---
+
+# Tomcat Test Separate
+
+## Action
+
+Place tests in the tests/ or __tests__/ directory, mirroring src structure
+
+## Evidence
+
+- Separate test directory pattern detected
+- Tests live in dedicated test folders
+
+---
+id: tomcat-workflow-feature-development
+trigger: "when implementing a new feature"
+confidence: 0.8
+domain: workflow
+source: repo-analysis
+source_repo: https://github.com/kackey0-1/tomcat
+---
+
+# Tomcat Workflow Feature Development
+
+## Action
+
+Follow the feature-development workflow:
+1. Add feature implementation
+2. Add tests for feature
+3. Update documentation
+
+## Evidence
+
+- Workflow detected from commit patterns
+- Frequency: ~6x per month
+- Files: **/*.test.*
+
+---
+id: tomcat-workflow-cipher-alias-configuration
+trigger: "when doing cipher alias configuration"
+confidence: 0.75
+domain: workflow
+source: repo-analysis
+source_repo: https://github.com/kackey0-1/tomcat
+---
+
+# Tomcat Workflow Cipher Alias Configuration
+
+## Action
+
+Follow the cipher-alias-configuration workflow:
+1. Update OpenSSLCipherConfigurationParser.java with new/removed cipher logic
+2. Add corresponding test cases in TestOpenSSLCipherConfigurationParser.java
+3. Document changes in changelog.xml
+
+## Evidence
+
+- Workflow detected from commit patterns
+- Frequency: ~5x per month
+- Files: java/org/apache/tomcat/util/net/openssl/ciphers/OpenSSLCipherConfigurationParser.java, test/org/apache/tomcat/util/net/openssl/ciphers/TestOpenSSLCipherConfigurationParser.java, webapps/docs/changelog.xml
+
+---
+id: tomcat-workflow-bug-fix-with-changelog
+trigger: "when doing bug fix with changelog"
+confidence: 0.9
+domain: workflow
+source: repo-analysis
+source_repo: https://github.com/kackey0-1/tomcat
+---
+
+# Tomcat Workflow Bug Fix With Changelog
+
+## Action
+
+Follow the bug-fix-with-changelog workflow:
+1. Implement fix in relevant Java source files
+2. Update changelog.xml with bug fix details
+
+## Evidence
+
+- Workflow detected from commit patterns
+- Frequency: ~15x per month
+- Files: java/org/apache/**/*.java, webapps/docs/changelog.xml
+
+---
+id: tomcat-workflow-openssl-engine-updates
+trigger: "when doing openssl engine updates"
+confidence: 0.65
+domain: workflow
+source: repo-analysis
+source_repo: https://github.com/kackey0-1/tomcat
+---
+
+# Tomcat Workflow Openssl Engine Updates
+
+## Action
+
+Follow the openssl-engine-updates workflow:
+1. Update OpenSSLEngine.java with new functionality or fixes
+2. Document changes in changelog.xml
+
+## Evidence
+
+- Workflow detected from commit patterns
+- Frequency: ~3x per month
+- Files: java/org/apache/tomcat/util/net/openssl/OpenSSLEngine.java, java/org/apache/tomcat/util/net/openssl/panama/OpenSSLEngine.java, webapps/docs/changelog.xml
+
+---
+id: tomcat-workflow-websocket-remote-endpoint-refactoring
+trigger: "when doing websocket remote endpoint refactoring"
+confidence: 0.65
+domain: workflow
+source: repo-analysis
+source_repo: https://github.com/kackey0-1/tomcat
+---
+
+# Tomcat Workflow Websocket Remote Endpoint Refactoring
+
+## Action
+
+Follow the websocket-remote-endpoint-refactoring workflow:
+1. Update WsRemoteEndpointImplBase.java with changes
+2. Document changes in changelog.xml if user-facing
+
+## Evidence
+
+- Workflow detected from commit patterns
+- Frequency: ~3x per month
+- Files: java/org/apache/tomcat/websocket/WsRemoteEndpointImplBase.java, webapps/docs/changelog.xml
+
+---
+id: tomcat-workflow-http2-protocol-enhancement
+trigger: "when doing http2 protocol enhancement"
+confidence: 0.6
+domain: workflow
+source: repo-analysis
+source_repo: https://github.com/kackey0-1/tomcat
+---
+
+# Tomcat Workflow Http2 Protocol Enhancement
+
+## Action
+
+Follow the http2-protocol-enhancement workflow:
+1. Update Http2Protocol.java with new features
+2. Update corresponding documentation in config/http2.xml
+3. Document changes in changelog.xml
+
+## Evidence
+
+- Workflow detected from commit patterns
+- Frequency: ~2x per month
+- Files: java/org/apache/coyote/http2/Http2Protocol.java, webapps/docs/config/http2.xml, webapps/docs/changelog.xml
+
+---
+id: tomcat-workflow-test-compatibility-fixes
+trigger: "when doing test compatibility fixes"
+confidence: 0.65
+domain: workflow
+source: repo-analysis
+source_repo: https://github.com/kackey0-1/tomcat
+---
+
+# Tomcat Workflow Test Compatibility Fixes
+
+## Action
+
+Follow the test-compatibility-fixes workflow:
+1. Update test files to handle library differences
+2. Add compatibility checks in test support classes
+3. Update OCSP test base classes for different environments
+
+## Evidence
+
+- Workflow detected from commit patterns
+- Frequency: ~3x per month
+- Files: test/org/apache/tomcat/security/TestSecurity2017Ocsp.java, test/org/apache/tomcat/util/net/ocsp/OcspBaseTest.java, test/org/apache/tomcat/util/net/TestSSLHostConfigCipher.java
+
+---
+id: tomcat-pascal-case-files
+trigger: "When creating new Java class files"
+confidence: 0.9
+domain: code-style
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Pascal Case Files
+
+## Action
+
+Use PascalCase naming convention for file names
+
+## Evidence
+
+- Consistent PascalCase in all Java files like OpenSSLEngine.java, Http2Protocol.java
+
+---
+id: tomcat-camel-case-methods
+trigger: "When defining Java methods"
+confidence: 0.9
+domain: code-style
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Camel Case Methods
+
+## Action
+
+Use camelCase naming convention for method names
+
+## Evidence
+
+- Standard Java convention observed across all source files
+
+---
+id: tomcat-screaming-snake-constants
+trigger: "When defining Java constants"
+confidence: 0.9
+domain: code-style
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Screaming Snake Constants
+
+## Action
+
+Use SCREAMING_SNAKE_CASE for constant names
+
+## Evidence
+
+- Java coding standards consistently applied in Tomcat codebase
+
+---
+id: tomcat-test-prefix
+trigger: "When creating test classes"
+confidence: 0.85
+domain: testing
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Test Prefix
+
+## Action
+
+Prefix test class names with 'Test' followed by the class being tested
+
+## Evidence
+
+- TestOpenSSLCipherConfigurationParser.java
+- TestSSLHostConfigCipher.java
+- TestSecurity2017Ocsp.java
+
+---
+id: tomcat-separate-test-location
+trigger: "When organizing test files"
+confidence: 0.9
+domain: testing
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Separate Test Location
+
+## Action
+
+Place test files in separate test/ directory mirroring src structure
+
+## Evidence
+
+- Test files consistently located in test/org/apache/tomcat/ structure
+
+---
+id: tomcat-descriptive-commits
+trigger: "When writing commit messages"
+confidence: 0.8
+domain: git
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Descriptive Commits
+
+## Action
+
+Write descriptive commit messages averaging 43 characters without conventional prefixes
+
+## Evidence
+
+- Average commit length 43 chars
+- Examples: 'Use jdk.tls.namedGroups as the default value for named group list'
+
+---
+id: tomcat-cipher-alias-workflow
+trigger: "When modifying SSL/TLS cipher suite support"
+confidence: 0.95
+domain: workflow
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Cipher Alias Workflow
+
+## Action
+
+Update OpenSSLCipherConfigurationParser.java, add tests in TestOpenSSLCipherConfigurationParser.java, and document in changelog.xml
+
+## Evidence
+
+- 5 instances of this pattern
+- Consistent files: OpenSSLCipherConfigurationParser.java, TestOpenSSLCipherConfigurationParser.java, changelog.xml
+
+---
+id: tomcat-bug-fix-changelog
+trigger: "When fixing bugs in Java source files"
+confidence: 0.9
+domain: workflow
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Bug Fix Changelog
+
+## Action
+
+Update the relevant Java files and document changes in webapps/docs/changelog.xml
+
+## Evidence
+
+- 15 instances per analysis
+- Consistent pattern of Java fixes + changelog updates
+
+---
+id: tomcat-openssl-engine-update
+trigger: "When updating OpenSSL integration or SSL functionality"
+confidence: 0.85
+domain: workflow
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Openssl Engine Update
+
+## Action
+
+Modify OpenSSLEngine.java files and document changes in changelog.xml
+
+## Evidence
+
+- 3 instances of OpenSSL engine updates
+- Files: OpenSSLEngine.java, panama/OpenSSLEngine.java
+
+---
+id: tomcat-websocket-endpoint-change
+trigger: "When modifying WebSocket message sending or endpoint behavior"
+confidence: 0.8
+domain: workflow
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Websocket Endpoint Change
+
+## Action
+
+Update WsRemoteEndpointImplBase.java and conditionally update changelog.xml if user-facing
+
+## Evidence
+
+- 3 instances of WebSocket endpoint changes
+- Consistent file: WsRemoteEndpointImplBase.java
+
+---
+id: tomcat-http2-enhancement
+trigger: "When adding HTTP/2 features or fixing protocol issues"
+confidence: 0.85
+domain: workflow
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Http2 Enhancement
+
+## Action
+
+Update Http2Protocol.java, modify config/http2.xml documentation, and document in changelog.xml
+
+## Evidence
+
+- 2 instances of HTTP/2 enhancements
+- Files: Http2Protocol.java, config/http2.xml, changelog.xml
+
+---
+id: tomcat-test-compatibility-fix
+trigger: "When tests fail due to different SSL libraries or Java versions"
+confidence: 0.75
+domain: workflow
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Test Compatibility Fix
+
+## Action
+
+Update test files with compatibility checks and modify OCSP test base classes
+
+## Evidence
+
+- 3 instances of compatibility fixes
+- Files: TestSecurity2017Ocsp.java, OcspBaseTest.java, TestSSLHostConfigCipher.java
+
+---
+id: tomcat-changelog-required
+trigger: "When making user-facing changes or bug fixes"
+confidence: 0.9
+domain: workflow
+source: repo-analysis
+source_repo: kackey0-1/tomcat
+---
+
+# Tomcat Changelog Required
+
+## Action
+
+Always update webapps/docs/changelog.xml with details of the change
+
+## Evidence
+
+- changelog.xml appears in most workflow patterns
+- Consistent documentation practice across bug fixes and features
+
